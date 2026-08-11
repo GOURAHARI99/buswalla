@@ -6,6 +6,7 @@
 <title>बस वाला</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Baloo+2:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAABlBMVEUAAAD///+l2Z/dAAAACklEQVR4nGNgAAAAAgAB4iG8MwAAAABJRU5ErkJggg==">
 <style>
   :root{
     --ink: #0c1c17;
@@ -776,8 +777,11 @@
 
   async function loadPlaylistFromFolder() {
     try {
-      const response = await fetch('/api/audio-files');
-      if(!response.ok) throw new Error('Unable to load audio list');
+      let response = await fetch('/api/audio-files');
+      if (!response.ok) {
+        response = await fetch('/.netlify/functions/audio-files');
+      }
+      if (!response.ok) throw new Error('Unable to load audio list');
       const audioFiles = await response.json();
       playlist = audioFiles.map((file) => ({
         name: file.name.replace(/\.[^/.]+$/, ""),
