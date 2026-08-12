@@ -1,0 +1,6 @@
+[build]
+  command = "npm run generate-audio-manifest"
+  publish = "/"
+
+[functions]
+  directory = "netlify/functions"

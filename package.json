@@ -1,0 +1,8 @@
+{
+  "name": "buswalla",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "generate-audio-manifest": "node scripts/generate-audio-manifest.js"
+  }
+}

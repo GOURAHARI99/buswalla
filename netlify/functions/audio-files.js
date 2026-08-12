@@ -3,24 +3,16 @@ const path = require("path");
 
 exports.handler = async function () {
     try {
-        let audioFolder = path.resolve(__dirname, '..', '..', 'audio');
-        if (!fs.existsSync(audioFolder)) {
-            audioFolder = path.join(process.cwd(), 'audio');
+        const manifestPath = path.join(__dirname, 'audio-manifest.json');
+
+        let audioFiles = [];
+        if (fs.existsSync(manifestPath)) {
+            const data = fs.readFileSync(manifestPath, 'utf8');
+            audioFiles = JSON.parse(data);
+        } else {
+            // Manifest missing — return empty list to avoid bundling large files
+            audioFiles = [];
         }
-
-        const files = fs.readdirSync(audioFolder);
-
-        const audioFiles = files.filter(file => {
-            const ext = path.extname(file).toLowerCase();
-
-            return [
-                ".mp3",
-                ".wav",
-                ".ogg",
-                ".m4a",
-                ".aac"
-            ].includes(ext);
-        });
 
         return {
             statusCode: 200,
